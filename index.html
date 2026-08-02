@@ -19,6 +19,61 @@
 <style>
   .hover-card:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(43,33,24,0.16); }
 </style>
+
+<style>
+  @media (max-width: 680px) {
+    #durango-trip-page { overflow-x: hidden; }
+
+    /* pull in the 56px side padding used across nav/sections/footer */
+    #durango-trip-page [style*="56px"] {
+      padding-left: 18px !important;
+      padding-right: 18px !important;
+    }
+
+    /* nav: shrink logo, let the link row scroll instead of overflowing */
+    #durango-trip-page .site-nav {
+      padding-top: 14px !important;
+      padding-bottom: 14px !important;
+    }
+    #durango-trip-page .site-nav > div:first-child { font-size: 14px !important; }
+    #durango-trip-page .nav-links {
+      gap: 16px !important;
+      max-width: 56vw;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    #durango-trip-page .nav-links::-webkit-scrollbar { display: none; }
+    #durango-trip-page .nav-links a { font-size: 12.5px !important; white-space: nowrap; }
+
+    /* multi-column grids stack into one column */
+    #durango-trip-page .grid-stack { display: block !important; }
+    #durango-trip-page .grid-stack > * + * { margin-top: 20px; }
+    #durango-trip-page .grid-stack img { width: 100% !important; }
+
+    /* stat tiles keep 2 columns instead of collapsing to 1 */
+    #durango-trip-page .grid-stack-2 { grid-template-columns: repeat(2, 1fr) !important; }
+
+    /* restaurant guide cards become a swipeable, snap-to carousel */
+    #durango-trip-page .card-carousel {
+      display: flex !important;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 16px !important;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+    #durango-trip-page .card-carousel::-webkit-scrollbar { display: none; }
+    #durango-trip-page .card-carousel > div {
+      flex: 0 0 86vw !important;
+      scroll-snap-align: start;
+    }
+
+    /* background-attachment:fixed is unreliable on iOS Safari */
+    #durango-trip-page .bg-fixed { background-attachment: scroll !important; }
+  }
+</style>
 </head>
 <body>
 
@@ -27,9 +82,9 @@
 
 <div id="durango-trip-page" style="font-family:'Public Sans',sans-serif;color:#2b2118;background:#f4f1ea;width:100%;overflow-x:hidden;">
 
-  <nav style="position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:20px 56px;background:rgba(244,241,234,0.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(43,33,24,0.1);">
+  <nav class="site-nav" style="position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:20px 56px;background:rgba(244,241,234,0.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(43,33,24,0.1);">
     <div style="font-family:'Source Serif 4',serif;font-size:20px;font-weight:600;letter-spacing:0.04em;">WEEKEND IN DURANGO</div>
-    <div style="display:flex;gap:32px;align-items:center;font-size:14px;letter-spacing:0.03em;font-weight:500;">
+    <div class="nav-links" style="display:flex;gap:32px;align-items:center;font-size:14px;letter-spacing:0.03em;font-weight:500;">
       <a href="#weather" style="color:#2b2118;">Weather</a>
       <a href="#pack" style="color:#2b2118;">Packing</a>
       <a href="#eat" style="color:#2b2118;">Eat &amp; Drink</a>
@@ -58,7 +113,7 @@
     </div>
   </section>
 
-  <section style="padding:100px 56px;display:grid;grid-template-columns:0.85fr 1fr;gap:64px;align-items:center;max-width:1320px;margin:0 auto;">
+  <section class="grid-stack" style="padding:100px 56px;display:grid;grid-template-columns:0.85fr 1fr;gap:64px;align-items:center;max-width:1320px;margin:0 auto;">
     <div>
       <div style="color:#9c6a3e;font-size:13px;letter-spacing:0.16em;font-weight:600;margin-bottom:16px;">THE PLAN</div>
       <h2 data-reveal data-reveal-color="#2b2118" style="font-family:'Source Serif 4',serif;font-size:clamp(28px,3vw,38px);line-height:1.14;margin:0 0 20px;font-weight:500;color:rgba(43,33,24,0.25);opacity:0;transform:translateY(14px);transition:opacity 0.8s ease, transform 0.8s ease, color 0.8s ease;">Two roads in, one town to meet in.</h2>
@@ -73,7 +128,7 @@
       <div style="color:#9c6a3e;font-size:13px;letter-spacing:0.16em;font-weight:600;margin-bottom:14px;">CHECK BEFORE YOU LOAD THE TRUCK</div>
       <h2 data-reveal data-reveal-color="#2b2118" style="font-family:'Source Serif 4',serif;font-size:clamp(28px,2.8vw,36px);margin:0;font-weight:500;color:rgba(43,33,24,0.25);opacity:0;transform:translateY(14px);transition:opacity 0.8s ease, transform 0.8s ease, color 0.8s ease;">Three starting points, one forecast that matters.</h2>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+    <div class="grid-stack" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
       <div style="background:#fff;border-radius:2px;padding:28px;box-shadow:0 1px 3px rgba(43,33,24,0.08);transition:transform 0.25s ease, box-shadow 0.25s ease;" class="hover-card">
         <div style="font-size:12px;letter-spacing:0.1em;color:#9c6a3e;font-weight:600;margin-bottom:14px;">DEPART · COLORADO SPRINGS</div>
         <table>
@@ -105,7 +160,7 @@
   </section>
 
   <section style="position:relative;padding:130px 56px 90px;">
-    <div style="position:absolute;inset:0;background-image:url('images/ska-brewing.webp');background-size:cover;background-position:center;background-attachment:fixed;"></div>
+    <div class="bg-fixed" style="position:absolute;inset:0;background-image:url('images/ska-brewing.webp');background-size:cover;background-position:center;background-attachment:fixed;"></div>
     <div style="position:absolute;inset:0;background:rgba(20,14,9,0.68);"></div>
     <div style="position:relative;max-width:1320px;margin:0 auto;">
       <div style="text-align:center;max-width:600px;margin:0 auto 48px;">
@@ -113,7 +168,7 @@
         <h2 data-reveal data-reveal-color="#fff" style="font-family:'Source Serif 4',serif;font-size:clamp(28px,2.8vw,36px);margin:0 0 14px;font-weight:500;color:rgba(255,255,255,0.25);opacity:0;transform:translateY(14px);transition:opacity 0.8s ease, transform 0.8s ease, color 0.8s ease;">Ska Brewing, Thursday, 2:30 PM.</h2>
         <p style="font-size:16px;color:#efe6d8;line-height:1.65;margin:0;">225 Girard St. Both parties depart with enough buffer for a fuel or food stop.</p>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;">
+      <div class="grid-stack" style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;">
         <div style="background:rgba(255,255,255,0.94);border-radius:2px;padding:26px 28px;">
           <div style="font-family:'Source Serif 4',serif;font-size:24px;color:#7a4a2b;margin-bottom:6px;">~8:00 AM</div>
           <div style="font-size:13px;color:#9c6a3e;font-weight:600;letter-spacing:0.06em;margin-bottom:10px;">COLORADO SPRINGS PARTY · MOUNTAIN TIME</div>
@@ -137,7 +192,7 @@
       <div style="color:#9c6a3e;font-size:13px;letter-spacing:0.16em;font-weight:600;margin-bottom:14px;">OUTFITTING THE PARTY</div>
       <h2 data-reveal data-reveal-color="#2b2118" style="font-family:'Source Serif 4',serif;font-size:clamp(28px,2.8vw,36px);margin:0;font-weight:500;color:rgba(43,33,24,0.25);opacity:0;transform:translateY(14px);transition:opacity 0.8s ease, transform 0.8s ease, color 0.8s ease;">What to pack.</h2>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+    <div class="grid-stack" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
       <div style="background:#fff;border-radius:2px;padding:28px;box-shadow:0 1px 3px rgba(43,33,24,0.08);border-top:3px solid #7a4a2b;transition:transform 0.25s ease, box-shadow 0.25s ease;" class="hover-card">
         <h3 style="font-family:'Source Serif 4',serif;font-size:20px;margin:0 0 16px;font-weight:500;">His Kit</h3>
         <div style="font-size:11px;letter-spacing:0.1em;color:#9c6a3e;font-weight:600;margin-bottom:8px;">CLOTHING</div>
@@ -183,7 +238,7 @@
     </div>
   </section>
 
-  <section id="eat" style="padding:0 56px 110px;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 0.85fr;gap:56px;align-items:start;">
+  <section id="eat" class="grid-stack" style="padding:0 56px 110px;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 0.85fr;gap:56px;align-items:start;">
     <div>
       <div style="color:#9c6a3e;font-size:13px;letter-spacing:0.16em;font-weight:600;margin-bottom:14px;">DINING DOWNTOWN</div>
       <h2 data-reveal data-reveal-color="#2b2118" style="font-family:'Source Serif 4',serif;font-size:clamp(26px,2.6vw,32px);margin:0 0 20px;font-weight:500;color:rgba(43,33,24,0.25);opacity:0;transform:translateY(14px);transition:opacity 0.8s ease, transform 0.8s ease, color 0.8s ease;">Three days on Main Avenue.</h2>
@@ -212,7 +267,7 @@
     <div style="color:#9c6a3e;font-size:13px;letter-spacing:0.16em;font-weight:600;margin-bottom:14px;">THE RESTAURANT GUIDE</div>
     <h2 data-reveal data-reveal-color="#2b2118" style="font-family:'Source Serif 4',serif;font-size:clamp(26px,2.6vw,32px);margin:0 0 10px;font-weight:500;color:rgba(43,33,24,0.25);opacity:0;transform:translateY(14px);transition:opacity 0.8s ease, transform 0.8s ease, color 0.8s ease;">What to order, what to know.</h2>
     <p style="font-size:15px;color:#5a4a3a;line-height:1.7;margin:0 0 32px;max-width:760px;">Pulled from Yelp, Tripadvisor, and Google reviews for each spot on the schedule &mdash; plus a couple of local favorites worth a stop if there's room.</p>
-    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:36px;">
+    <div class="card-carousel" style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:36px;">
       <div style="background:#fff;border-radius:2px;padding:26px 28px;box-shadow:0 1px 3px rgba(43,33,24,0.08);transition:transform 0.25s ease, box-shadow 0.25s ease;" class="hover-card">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;">
           <strong style="font-family:'Source Serif 4',serif;font-size:18px;">Homeslice Pizza</strong>
@@ -303,7 +358,7 @@
       </div>
     </div>
     <div style="margin-bottom:18px;font-size:11px;letter-spacing:0.1em;color:#9c6a3e;font-weight:600;">MORE HIGH-RATED OPTIONS, IF THE SCHEDULE OPENS UP</div>
-    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:36px;">
+    <div class="card-carousel" style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:36px;">
       <div style="background:#fff;border-radius:2px;padding:26px 28px;box-shadow:0 1px 3px rgba(43,33,24,0.08);transition:transform 0.25s ease, box-shadow 0.25s ease;" class="hover-card">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;">
           <strong style="font-family:'Source Serif 4',serif;font-size:18px;">Rupert's</strong>
@@ -372,7 +427,7 @@
       </div>
     </div>
     <div style="margin-bottom:14px;font-size:11px;letter-spacing:0.1em;color:#9c6a3e;font-weight:600;">ALSO WORTH A STOP, IF THERE'S ROOM</div>
-    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;">
+    <div class="card-carousel" style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;">
       <div style="background:#fff;border-radius:2px;padding:22px 24px;box-shadow:0 1px 3px rgba(43,33,24,0.08);border-left:3px solid #7a4a2b;">
         <strong style="font-size:15px;">James Ranch Grill</strong>
         <p style="font-size:13.5px;color:#5a4a3a;margin:6px 0 0;line-height:1.6;">Farm-to-table burgers and grass-fed beef raised on their own ranch up the Animas Valley. Order at the window, eat outside &mdash; seasonal hours, so check before driving out.</p>
@@ -420,19 +475,19 @@
         </div>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px;">
+    <div class="grid-stack" style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px;">
       <div style="font-size:15px;line-height:1.65;color:#3d3226;"><strong>Carver Brewing Co.</strong> &mdash; Colorado's first brewpub, Main Ave, since 1988</div>
       <div style="font-size:15px;line-height:1.65;color:#3d3226;"><strong>The Pub</strong> &mdash; new cocktail bar on Main Ave, in the old Switchback Taco space</div>
     </div>
   </section>
 
   <section id="springs" style="position:relative;padding:120px 56px;display:flex;align-items:center;justify-content:center;text-align:center;">
-    <div style="position:absolute;inset:0;background-image:url('images/hotsprings-overview.png');background-size:cover;background-position:center;background-attachment:fixed;"></div>
+    <div class="bg-fixed" style="position:absolute;inset:0;background-image:url('images/hotsprings-overview.png');background-size:cover;background-position:center;background-attachment:fixed;"></div>
     <div style="position:absolute;inset:0;background:rgba(30,20,12,0.6);"></div>
     <div style="position:relative;max-width:680px;">
       <div style="color:#e4c99a;font-size:13px;letter-spacing:0.16em;font-weight:600;margin-bottom:16px;">DURANGO HOT SPRINGS RESORT &amp; SPA</div>
       <h2 data-reveal data-reveal-color="#fff" style="font-family:'Source Serif 4',serif;font-size:clamp(28px,3.2vw,40px);margin:0 0 28px;font-weight:500;color:rgba(255,255,255,0.25);opacity:0;transform:translateY(14px);transition:opacity 0.8s ease, transform 0.8s ease, color 0.8s ease;">Soak it in.</h2>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;">
+      <div class="grid-stack-2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;">
         <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:2px;padding:16px 8px;">
           <div style="font-family:'Source Serif 4',serif;font-size:22px;color:#e4c99a;">32</div>
           <div style="font-size:10.5px;color:#efe6d8;letter-spacing:0.06em;text-transform:uppercase;margin-top:4px;">Mineral Pools</div>
@@ -465,7 +520,7 @@
   </section>
 
   <section id="explore" style="position:relative;padding:130px 56px 90px;">
-    <div style="position:absolute;inset:0;background-image:url('images/san-juan-mountains.jpg');background-size:cover;background-position:center;background-attachment:fixed;"></div>
+    <div class="bg-fixed" style="position:absolute;inset:0;background-image:url('images/san-juan-mountains.jpg');background-size:cover;background-position:center;background-attachment:fixed;"></div>
     <div style="position:absolute;inset:0;background:rgba(20,14,9,0.62);"></div>
     <div style="position:relative;max-width:1320px;margin:0 auto;">
       <div style="text-align:center;max-width:640px;margin:0 auto 48px;">
@@ -499,7 +554,7 @@
       </div>
 
       <div style="font-size:12px;letter-spacing:0.1em;color:#e4c99a;font-weight:600;margin-bottom:18px;">QUARTER-DAY DRIVES &middot; CLOSE TO TOWN, NO SILVERTON OR MILLION DOLLAR HIGHWAY</div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+      <div class="grid-stack" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
         <div style="background:rgba(255,255,255,0.96);border-radius:2px;overflow:hidden;box-shadow:0 1px 3px rgba(43,33,24,0.08);">
           <img src="images/mountains-forest.jpg" alt="Forested mountain road near La Plata Canyon, Colorado" style="width:100%;height:170px;object-fit:cover;" />
           <div style="padding:20px 22px;">
@@ -528,7 +583,7 @@
       <div style="margin-top:20px;padding:16px 20px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:2px;font-size:13.5px;color:#efe6d8;line-height:1.6;">All three stay well under Durango's elevation ceiling and skip Coal Bank, Molas, and Red Mountain passes entirely &mdash; easy, low-key driving if the group wants scenery without a long haul north.</div>
 
       <div style="font-size:12px;letter-spacing:0.1em;color:#e4c99a;font-weight:600;margin:44px 0 18px;">LOCAL STOPS WORTH A DETOUR</div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+      <div class="grid-stack" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
         <div style="background:rgba(255,255,255,0.96);border-radius:2px;padding:22px 24px;box-shadow:0 1px 3px rgba(43,33,24,0.08);">
           <strong style="font-size:15px;">Nature's Oasis Market</strong>
           <div style="font-size:11.5px;color:#9c6a3e;font-weight:600;margin:6px 0 10px;">300 S CAMINO DEL RIO &middot; IN TOWN</div>
